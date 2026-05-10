@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo para Mamá</title>
+    <style>
+        body { background-color: #0f0f0f; color: #2ecc71; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        #terminal { width: 90%; max-width: 600px; background: #1a1a1a; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); border: 1px solid #333; }
+        .cursor { display: inline-block; width: 10px; height: 20px; background: #2ecc71; animation: parpadeo 0.8s infinite; }
+        @keyframes parpadeo { 50% { opacity: 0; } }
+        #regalo-final { display: none; text-align: center; color: #fff; animation: aparecer 1s ease-in forwards; }
+        .tarjeta { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); padding: 30px; border-radius: 15px; margin-top: 20px; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        @keyframes aparecer { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        h2 { color: #ffeb3b; }
+    </style>
+</head>
+<body>
+<div id="terminal">
+    <div id="log"></div>
+    <span id="typing"></span><span class="cursor"></span>
+    <div id="regalo-final">
+        <h2>¡ACCESO CONCEDIDO!</h2>
+        <div class="tarjeta">
+            <h3>VALE POR: UN DÍA INCREÍBLE</h3>
+            <p>Este código activa 24 horas de mimos, una cena especial y cero preocupaciones.</p>
+            <p><strong>CÓDIGO: MEJOR-MAMA-2026</strong></p>
+        </div>
+        <p style="margin-top: 20px; color: #aaa;">¡Te quiero mucho, Mamá!</p>
+    </div>
+</div>
+<script>
+    const lineas = ["> Iniciando sistema...", "> Buscando a la persona más especial...", "> Persona encontrada: MI MAMÁ", "> Cargando amor y gratitud...", "> 10%... 45%... 85%... 100%", "> Ejecutando protocolo_regalo.exe...", "> Desbloqueando sorpresa..."];
+    let i = 0, j = 0;
+    const logDiv = document.getElementById('log'), typingSpan = document.getElementById('typing');
+    function escribir() {
+        if (i < lineas.length) {
+            if (j < lineas[i].length) {
+                typingSpan.innerHTML += lineas[i].charAt(j);
+                j++; setTimeout(escribir, 40);
+            } else {
+                logDiv.innerHTML += lineas[i] + "<br>";
+                typingSpan.innerHTML = ""; i++; j = 0;
+                setTimeout(escribir, 500);
+            }
+        } else {
+            document.querySelector('.cursor').style.display = 'none';
+            document.getElementById('regalo-final').style.display = 'block';
+        }
+    }
+    window.onload = escribir;
+</script>
+</body>
+</html>
